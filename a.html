@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Mercado Bolivia: Fin de Año 2025 & Verano 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- 
+    CHOSEN PALETTE: "Bolivian Summer Pop"
+    - Primary: #8B5CF6 (Violeta Intenso - New Year Trend)
+    - Secondary: #EC4899 (Fucsia Vibrante - Aesthetic/Viral Trend)
+    - Accent: #FBBF24 (Amarillo Mantequilla - Summer Trend)
+    - Background: #F3F4F6 (Cool Gray)
+    - Surface: #FFFFFF (White)
+    -->
+
+    <!-- 
+    PLAN NARRATIVO & ESTRUCTURA:
+    1. Encabezado: Título e Intro (Contexto urgente).
+    2. Sección 1: "El Radar Viral" (Gráfico de Barras Horizontales). Muestra los productos con mayor oportunidad de arbitraje.
+    3. Sección 2: "Economía del Kit" (Gráfico de Dona). Desglosa la rentabilidad del ejemplo "Kit de Regalo".
+    4. Sección 3: "Mapa de Abastecimiento" (Grid HTML). Tarjetas informativas sobre ferias en LP, SCZ, CBBA.
+    5. Sección 4: "Motores de Tendencia" (Gráfico Radar). Comparativa cualitativa de qué mueve al comprador (Estética, Precio, Ritual).
+    6. Sección 5: "Perfiles de Comprador" (Tarjetas de Personas). Estrategias de cierre.
+    -->
+
+    <!-- CONFIRMATION: NEITHER Mermaid JS NOR SVG were used in this output. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        /* * CHART CONTAINER STYLING RULES
+         * Enforces responsive boundaries, centering, and max-heights/widths.
+         */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width to prevent stretching */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Default height */
+            max-height: 400px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm border-b-4 border-violet-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+                        <span class="text-violet-600">Radar Comercial</span> Bolivia
+                    </h1>
+                    <p class="mt-2 text-lg text-gray-600 font-medium">Oportunidades Fin de Año 2025 & Verano 2026</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-violet-50 rounded-lg p-3 border border-violet-100">
+                    <p class="text-sm text-violet-800 font-bold">📅 Fecha Informe: 4 Dic 2025</p>
+                    <p class="text-xs text-violet-600">Enfoque: Alta Rentabilidad</p>
+                </div>
+            </div>
+            <p class="mt-4 text-gray-500 max-w-3xl">
+                Este panel interactivo resume las tendencias de consumo críticas para la temporada alta en Bolivia. Desde la demanda viral en TikTok hasta la logística de proveedores locales, esta es su guía para maximizar márgenes antes del cierre de gestión.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- SECTION 1: VIRAL PRODUCTS (Horizontal Bar Chart) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-pink-500 pl-3">1. Arbitraje de Tendencias Virales</h2>
+                <p class="mt-2 text-gray-600">
+                    Basado en la escasez local y la tracción en TikTok, estos son los productos con mayor "Puntaje de Oportunidad". El <strong>Peluche Stitch</strong> y los <strong>Perfumes Árabes</strong> lideran la demanda insatisfecha.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white rounded-xl shadow-md p-6">
+                <!-- Chart Column -->
+                <div class="md:col-span-2 flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="viralChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Key Insight Column -->
+                <div class="flex flex-col justify-center space-y-4 border-l border-gray-100 pl-4">
+                    <div class="bg-pink-50 p-4 rounded-lg border border-pink-100">
+                        <h3 class="text-lg font-bold text-pink-700">Insight Clave:</h3>
+                        <p class="text-sm text-gray-700 mt-1">
+                            El mercado busca <strong>"Dupes" de Lujo</strong> (Perfumes Lattafa) y juguetes interactivos (Stitch que respira). La clave es la <em>disponibilidad inmediata</em> frente a la importación tardía.
+                        </p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
+                        <h3 class="text-lg font-bold text-yellow-700">Verano 2026:</h3>
+                        <p class="text-sm text-gray-700 mt-1">
+                            Atención a los <strong>Vasos Térmicos</strong> en colores pastel mates y la moda "Butter Yellow".
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PROFITABILITY (Donut Chart) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-green-500 pl-3">2. Estructura de Ganancia: El "Kit Salvavidas"</h2>
+                <p class="mt-2 text-gray-600">
+                    Análisis de viabilidad para un Kit de Regalo corporativo o personal. Con un precio de venta de 200 Bs, el margen bruto puede alcanzar niveles excepcionales debido al bajo costo de insumos mayoristas locales.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Chart Card -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4 text-center">Desglose de Precio de Venta (200 Bs)</h3>
+                    <div class="chart-container">
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Details & Logic Card -->
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-between h-full">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Lógica Financiera</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="flex-shrink-0 h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs">✓</span>
+                                    <span class="ml-3 text-sm text-gray-700"><strong>Insumos (80 Bs):</strong> Comprados en La Cancha o Feria 16 de Julio.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="flex-shrink-0 h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs">✓</span>
+                                    <span class="ml-3 text-sm text-gray-700"><strong>Packaging (10 Bs):</strong> Caja simple + Cinta. Valor percibido alto.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="flex-shrink-0 h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs">✓</span>
+                                    <span class="ml-3 text-sm text-gray-700"><strong>Marketing (10 Bs):</strong> Ads en Instagram segmentados por ciudad.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200 text-center">
+                            <p class="text-xs text-green-600 uppercase font-bold tracking-widest">Margen Bruto Estimado</p>
+                            <p class="text-4xl font-extrabold text-green-700 mt-1">50%</p>
+                            <p class="text-xs text-green-800 mt-1">Ganancia Neta: 100 Bs por unidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SOURCING GRID (HTML/Tailwind) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-blue-500 pl-3">3. Red de Abastecimiento Local</h2>
+                <p class="mt-2 text-gray-600">
+                    Estrategia de "Resourcing" inmediato. Importar de China ya no es viable para Diciembre. Estos son los puntos clave para stock inmediato.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- La Paz Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="bg-blue-600 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 flex items-center">
+                            <span class="mr-2 text-2xl">🗻</span> La Paz / El Alto
+                        </h3>
+                        <div class="mt-4 space-y-3">
+                            <div class="p-3 bg-gray-50 rounded border border-gray-100">
+                                <p class="text-sm font-bold text-blue-700">Feria 16 de Julio</p>
+                                <p class="text-xs text-gray-500">Jueves/Domingo. Sector Rieles (Juguetes) y Sector A (Ropa).</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded border border-gray-100">
+                                <p class="text-sm font-bold text-blue-700">La Huyustus</p>
+                                <p class="text-xs text-gray-500">Electrónica (Smartwatches) y Perfumería.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Santa Cruz Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="bg-green-500 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 flex items-center">
+                            <span class="mr-2 text-2xl">🌴</span> Santa Cruz
+                        </h3>
+                        <div class="mt-4 space-y-3">
+                            <div class="p-3 bg-gray-50 rounded border border-gray-100">
+                                <p class="text-sm font-bold text-green-700">Feria Barrio Lindo</p>
+                                <p class="text-xs text-gray-500">Miércoles/Sábado. Confección de verano y reventa Iquique.</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded border border-gray-100">
+                                <p class="text-sm font-bold text-green-700">Los Pozos</p>
+                                <p class="text-xs text-gray-500">Cotillón, Decoración Año Nuevo y Juguetes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cochabamba Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="bg-yellow-500 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-gray-900 flex items-center">
+                            <span class="mr-2 text-2xl">🏙️</span> Cochabamba
+                        </h3>
+                        <div class="mt-4 space-y-3">
+                            <div class="p-3 bg-gray-50 rounded border border-gray-100">
+                                <p class="text-sm font-bold text-yellow-700">La Cancha</p>
+                                <p class="text-xs text-gray-500">Sector Esteban Arce. Ropa, accesorios y armado de kits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: TREND RADAR (Chart.js Radar) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-violet-500 pl-3">4. Motores de Compra 2026</h2>
+                <p class="mt-2 text-gray-600">
+                    Comparativa de qué impulsa las ventas en las tres categorías principales. La estética visual ("Aesthetic") domina en Navidad, mientras que el significado ("Ritual") es clave para Año Nuevo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-center">
+                    <div class="chart-container">
+                        <canvas id="trendRadar"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center space-y-4">
+                    <h3 class="font-bold text-lg text-gray-900">Análisis Cualitativo</h3>
+                    
+                    <div class="flex items-start">
+                        <div class="w-3 h-3 rounded-full bg-pink-500 mt-1.5 mr-2"></div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">Navidad (Juguetes/Regalos)</p>
+                            <p class="text-xs text-gray-600">Impulsado puramente por la viralidad visual y la nostalgia.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-3 h-3 rounded-full bg-violet-500 mt-1.5 mr-2"></div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">Año Nuevo (Decoración/Cábalas)</p>
+                            <p class="text-xs text-gray-600">Fuerte enfoque en significado espiritual (Ritual) y cambio de estética (Colores nuevos).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-3 h-3 rounded-full bg-yellow-400 mt-1.5 mr-2"></div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">Verano (Moda/Accesorios)</p>
+                            <p class="text-xs text-gray-600">Equilibrio entre utilidad (Calor) y estética viral (Butter Yellow).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BUYER PERSONAS (HTML Cards) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-gray-700 pl-3">5. Perfiles de Venta & Cierre</h2>
+                <p class="mt-2 text-gray-600">
+                    Adapta tu mensaje según el cliente objetivo para maximizar la conversión en Marketplace y WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Profile A -->
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="text-3xl mb-3">🏃‍♂️</div>
+                    <h3 class="font-bold text-gray-900">El Apurado</h3>
+                    <p class="text-xs text-gray-500 uppercase font-semibold mb-2">Hombres 25-45 años</p>
+                    <p class="text-sm text-gray-700 mb-4">Busca una solución rápida. No quiere pensar.</p>
+                    <div class="bg-white p-3 rounded border border-gray-200 shadow-sm">
+                        <p class="text-xs font-bold text-gray-800">Estrategia:</p>
+                        <p class="text-xs text-gray-600 mt-1">Fotos del producto YA envuelto. Título: "Listo para entregar hoy".</p>
+                    </div>
+                </div>
+
+                <!-- Profile B -->
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="text-3xl mb-3">📱</div>
+                    <h3 class="font-bold text-gray-900">La Cazadora de Tendencias</h3>
+                    <p class="text-xs text-gray-500 uppercase font-semibold mb-2">Mujeres 16-30 años</p>
+                    <p class="text-sm text-gray-700 mb-4">Quiere lo que vio en TikTok (Lattafa, Vaso Viral).</p>
+                    <div class="bg-white p-3 rounded border border-gray-200 shadow-sm">
+                        <p class="text-xs font-bold text-gray-800">Estrategia:</p>
+                        <p class="text-xs text-gray-600 mt-1">Videos cortos con audio viral. Cierre por escasez ("Llegaron pocas").</p>
+                    </div>
+                </div>
+
+                <!-- Profile C -->
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="text-3xl mb-3">🏠</div>
+                    <h3 class="font-bold text-gray-900">El Anfitrión</h3>
+                    <p class="text-xs text-gray-500 uppercase font-semibold mb-2">30-50 años</p>
+                    <p class="text-sm text-gray-700 mb-4">Necesita decoración y cábalas para sus invitados.</p>
+                    <div class="bg-white p-3 rounded border border-gray-200 shadow-sm">
+                        <p class="text-xs font-bold text-gray-800">Estrategia:</p>
+                        <p class="text-xs text-gray-600 mt-1">Packs por docena. Delivery gratis por volumen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-bold text-lg text-white">Informe Comercial Bolivia 2025</p>
+            <p class="text-sm mt-2 text-gray-400">Datos basados en análisis de tendencias de búsqueda y redes sociales locales.</p>
+            <div class="mt-4 flex justify-center space-x-4 text-xs text-gray-500">
+                <span>• Logística Inmediata</span>
+                <span>• Arbitraje de Precios</span>
+                <span>• Nichos de Baja Competencia</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHART IMPLEMENTATIONS -->
+    <script>
+        // --- UTILITY: Label Wrapping (16 chars) ---
+        function wrapLabel(str) {
+            const MAX_LENGTH = 16;
+            if (str.length <= MAX_LENGTH) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length < MAX_LENGTH) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- UTILITY: Common Tooltip Config ---
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) return label.join(' ');
+                    return label;
+                }
+            }
+        };
+
+        // --- CHART 1: VIRAL PRODUCTS (Horizontal Bar) ---
+        const ctxViral = document.getElementById('viralChart').getContext('2d');
+        const viralLabels = ['Peluche Stitch (Respira)', 'Perfumes Lattafa', 'Fajas Reloj de Arena', 'Vision Boards 2026', 'Vasos Dupe Stanley'];
+        
+        new Chart(ctxViral, {
+            type: 'bar',
+            data: {
+                labels: viralLabels.map(wrapLabel),
+                datasets: [{
+                    label: 'Puntaje de Oportunidad (Demanda vs Escasez)',
+                    data: [95, 90, 85, 75, 60],
+                    backgroundColor: [
+                        '#EC4899', // Pink (High)
+                        '#EC4899',
+                        '#8B5CF6', // Violet
+                        '#8B5CF6',
+                        '#FBBF24'  // Yellow
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 4,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { display: false },
+                        ticks: { color: '#6B7280' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#374151', font: { weight: 'bold' } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        // --- CHART 2: PROFITABILITY (Doughnut) ---
+        const ctxProfit = document.getElementById('profitChart').getContext('2d');
+        const profitLabels = ['Insumos (Costo)', 'Packaging', 'Marketing/Ads', 'Ganancia Neta'];
+
+        new Chart(ctxProfit, {
+            type: 'doughnut',
+            data: {
+                labels: profitLabels.map(wrapLabel),
+                datasets: [{
+                    data: [80, 10, 10, 100],
+                    backgroundColor: [
+                        '#9CA3AF', // Gray (Cost)
+                        '#FBBF24', // Yellow (Pack)
+                        '#8B5CF6', // Violet (Ads)
+                        '#10B981'  // Green (Profit)
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 20, font: { family: 'Inter' } }
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        // --- CHART 3: TREND RADAR (Radar) ---
+        const ctxRadar = document.getElementById('trendRadar').getContext('2d');
+        const radarLabels = ['Viralidad Visual', 'Nostalgia', 'Precio/Oferta', 'Significado/Ritual', 'Utilidad'];
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: radarLabels.map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Navidad (Juguetes)',
+                        data: [90, 85, 60, 20, 40],
+                        borderColor: '#EC4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.2)',
+                        pointBackgroundColor: '#EC4899'
+                    },
+                    {
+                        label: 'Año Nuevo (Decor)',
+                        data: [70, 40, 50, 95, 30],
+                        borderColor: '#8B5CF6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                        pointBackgroundColor: '#8B5CF6'
+                    },
+                    {
+                        label: 'Verano (Moda)',
+                        data: [80, 50, 70, 30, 85],
+                        borderColor: '#FBBF24',
+                        backgroundColor: 'rgba(251, 191, 36, 0.2)',
+                        pointBackgroundColor: '#FBBF24'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#E5E7EB' },
+                        grid: { color: '#E5E7EB' },
+                        pointLabels: {
+                            font: { size: 11, family: 'Inter', weight: 'bold' },
+                            color: '#4B5563'
+                        },
+                        ticks: { display: false, backdropColor: 'transparent' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { usePointStyle: true, font: { size: 11 } }
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
